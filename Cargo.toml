@@ -1,0 +1,18 @@
+[package]
+name = "teamstay"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+colored = "2.1"
+
+[target.'cfg(unix)'.dependencies]
+signal-hook = "0.3"
+libc = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+]}
